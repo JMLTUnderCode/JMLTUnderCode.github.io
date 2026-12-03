@@ -8,3 +8,11 @@ pnpm-debug.log*
 Thumbs.db
 .env
 .env.*
+
+# Build y artefactos
+dist/
+coverage/
+playwright-report/
+test-results/
+.vite/
+*.tsbuildinfo

@@ -1,9 +1,41 @@
-# agent-skills-template
+# jmltundercode.github.io
 
-Plantilla base para iniciar proyectos con Agent Skills. Incluye `AGENTS.md` portable, `CONTEXTO.md` agnóstico y un instalador en `agent-skills-installer/` para descargar skills desde `skills-hub`.
+Carta de presentación pública en `https://jmltundercode.github.io/`, separada del portafolio que vive en `https://jmltundercode.github.io/portfolio/`.
 
-## Uso
+Una sola tarjeta mobile-first (foto, nombre, título profesional, enlaces de contacto, selector de idioma EN/ES y descarga de CV según el idioma activo). Sin secciones adicionales, sin navbar, sin modales.
 
-Este README es un placeholder: reemplázalo por la documentación de tu proyecto.
+## Stack
 
-Para instalar skills o consultar el comportamiento completo del instalador, revisa [SKILLS_INSTALLER.md](https://github.com/JMLTUnderCode/agent-skills-template/blob/main/agent-skills-installer/SKILLS_INSTALLER.md).
+- React 19 + TypeScript + Vite 7
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- Biome (lint/formato)
+- Vitest + Playwright (E2E)
+- pnpm `12.23.0`, Node `>=22.22.2`
+- Python 3.12 + `segno` para generar el QR del dominio base
+
+## Desarrollo
+
+```bash
+pnpm install
+pnpm run dev
+```
+
+## Validación
+
+```bash
+pnpm run validate
+```
+
+Ejecuta 6 fases (instalación con lockfile, Biome, typecheck, cobertura, build y E2E) mediante `scripts/validate.mjs`.
+
+## Despliegue
+
+- PRs: `.github/workflows/validate.yml`.
+- `main`: despliegue con `peaceiris/actions-gh-pages@v4` a `gh-pages`.
+- QR: workflow independiente en `main` (disparo acotado a `scripts/generate-qr.py` y `requirements.txt`).
+
+## QR
+
+El QR del dominio base se genera como `qr.svg` en la raíz del repositorio.
+
+<img src="qr.svg" alt="QR jmltundercode.github.io" width="200">
