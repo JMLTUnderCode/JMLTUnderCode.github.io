@@ -1,6 +1,47 @@
 @import "tailwindcss";
 
+:root,
+[data-theme="dark"] {
+    --bg-page: hsl(0 0% 7%);
+    --bg-surface: hsl(240 2% 13%);
+    --bg-soft: hsl(240 1% 17%);
+    --text-primary: hsl(0 0% 98%);
+    --text-secondary: hsl(0 0% 84%);
+    --accent-primary: hsl(45 100% 72%);
+    --accent-secondary: hsl(45 54% 58%);
+    --accent-cv: hsl(45 54% 38%);
+    --border-color: hsl(0 0% 22%);
+    --shadow-card: 0 8px 24px hsla(0 0% 0% / 0.25);
+    --shadow-hover: 0 12px 30px hsla(45 100% 72% / 0.18);
+}
+
+[data-theme="light"] {
+    --bg-page: hsl(45 25% 94%);
+    --bg-surface: hsl(0 0% 100%);
+    --bg-soft: hsl(45 20% 86%);
+    --text-primary: hsl(45 20% 12%);
+    --text-secondary: hsl(45 10% 30%);
+    --accent-primary: hsl(45 54% 42%);
+    --accent-secondary: hsl(45 54% 38%);
+    --border-color: hsl(45 20% 72%);
+    --shadow-card: 0 8px 24px hsla(45 20% 12% / 0.08);
+    --shadow-hover: 0 12px 30px hsla(45 54% 38% / 0.18);
+}
+
 @theme {
-    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+    --color-bg-page: var(--bg-page);
+    --color-bg-surface: var(--bg-surface);
+    --color-bg-soft: var(--bg-soft);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-accent-primary: var(--accent-primary);
+    --color-accent-secondary: var(--accent-secondary);
+    --color-accent-cv: var(--accent-cv);
+    --color-border-color: var(--border-color);
+
+    --shadow-card: var(--shadow-card);
+    --shadow-hover: var(--shadow-hover);
 }
