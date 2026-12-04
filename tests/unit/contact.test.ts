@@ -11,5 +11,6 @@ describe('contact data', () => {
         expect(contact.portfolio).toMatch(/^https?:\/\//);
         expect(cv.en).toMatch(/^\/cv\//);
         expect(cv.es).toMatch(/^\/cv\//);
+        expect(contact.github).toMatch(/^https:\/\/github\.com\//);
     });
 });
