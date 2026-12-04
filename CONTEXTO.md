@@ -6,7 +6,7 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 
 - Nombre: `jmltundercode.github.io`
 - Propósito: carta de presentación pública en `https://jmltundercode.github.io/`, separada del portafolio (`https://jmltundercode.github.io/portfolio/`). Una sola tarjeta mobile-first con foto, nombre, título profesional, enlaces de contacto (Telegram, WhatsApp, correo, LinkedIn, portafolio), selector de idioma EN/ES y descarga de CV según el idioma activo.
-- Estado: en preparación (Tarea 8). Plan de implementación en `plan_8.md` (no versionado).
+- Estado: implementada la tarjeta de presentación (estructura de A6575.github.io adaptada con la paleta de example-styles).
 
 ## Stack y tooling
 
