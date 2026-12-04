@@ -6,6 +6,7 @@ export type ContactLinks = {
     email: string;
     linkedin: string;
     portfolio: string;
+    github: string;
 };
 
 export const profile = {
@@ -22,6 +23,7 @@ export const contact: ContactLinks = {
     email: 'mailto:juniormiguel08062@gmail.com',
     linkedin: 'https://www.linkedin.com/in/jmltundercode',
     portfolio: 'https://jmltundercode.github.io/portfolio/',
+    github: 'https://github.com/JMLTUnderCode',
 };
 
 export const cv = {
