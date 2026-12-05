@@ -38,7 +38,7 @@ describe('App', () => {
 
     it('muestra el nombre del perfil', () => {
         render(<App />);
-        expect(screen.getByText(profile.name)).toBeInTheDocument();
+        expect(screen.getByText(profile.displayName)).toBeInTheDocument();
     });
 
     it('usa el idioma guardado en español', () => {

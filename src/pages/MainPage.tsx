@@ -65,11 +65,13 @@ export function MainPage() {
                     <div className="mx-auto mb-4 flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl border-2 border-border-color bg-bg-surface shadow-card">
                         <img
                             src={profile.photo}
-                            alt={profile.name}
+                            alt={profile.displayName}
                             className="h-full w-full object-cover"
                         />
                     </div>
-                    <h1 className="mb-1 font-display text-[25px] font-bold">{profile.name}</h1>
+                    <h1 className="mb-1 font-display text-[25px] font-bold">
+                        {profile.displayName}
+                    </h1>
                     <p className="mb-3 text-[21px] font-semibold text-accent-secondary">
                         {t.title}
                     </p>

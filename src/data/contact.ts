@@ -11,6 +11,7 @@ export type ContactLinks = {
 
 export const profile = {
     name: 'Junior Miguel Lara Torres',
+    displayName: 'Junior M. Lara T.',
     title: 'Software Developer | Automations',
     photo: '/profile.jpg',
 } as const;
