@@ -25,7 +25,7 @@ export type Translations = {
 export const translations: Record<Lang, Translations> = {
     es: {
         metaDescription:
-            'Tarjeta de contacto digital, CV y Portfolio de Junior Miguel Lara Torres - Software Developer.',
+            'Tarjeta de contacto digital, CV y Portfolio de Junior M. Lara T. - Software Developer.',
         title: 'Desarrollador de Software | Automatizaciones',
         bio: 'Desarrollo software y automatizaciones para convertir procesos repetitivos en soluciones eficientes y escalables.',
         downloadCv: 'Descargar CV (PDF)',
@@ -40,14 +40,14 @@ export const translations: Record<Lang, Translations> = {
         telegramSubtitle: 'Escríbeme por Telegram',
         emailTitle: 'Correo Electrónico',
         whatsappMessage: 'Hola Junior, vi tu tarjeta de presentación y me gustaría conectar.',
-        footer: '© 2026 Junior Miguel Lara Torres · Venezuela',
+        footer: '© 2026 Junior M. Lara T. · Venezuela',
         langToggleLabel: 'Cambiar a Inglés',
         langToggleText: 'EN',
         themeToggleLabel: 'Cambiar tema claro/oscuro',
     },
     en: {
         metaDescription:
-            'Digital business card, CV, and Portfolio of Junior Miguel Lara Torres - Software Developer.',
+            'Digital business card, CV, and Portfolio of Junior M. Lara T. - Software Developer.',
         title: 'Software Developer | Automations',
         bio: 'I build software and automations that turn repetitive processes into efficient, scalable solutions.',
         downloadCv: 'Download CV (PDF)',
@@ -62,7 +62,7 @@ export const translations: Record<Lang, Translations> = {
         telegramSubtitle: 'Message me on Telegram',
         emailTitle: 'Email',
         whatsappMessage: 'Hi Junior, I saw your digital card and would like to connect.',
-        footer: '© 2026 Junior Miguel Lara Torres · Venezuela',
+        footer: '© 2026 Junior M. Lara T. · Venezuela',
         langToggleLabel: 'Switch to Spanish',
         langToggleText: 'ES',
         themeToggleLabel: 'Toggle light/dark theme',
