@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Genera la tarjeta QR de presentación como SVG vectorial."""
+"""Genera las tarjetas QR de presentación como SVG vectorial."""
 
 from __future__ import annotations
 
 import base64
 import io
+from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -14,10 +15,7 @@ from PIL import Image
 CONTENT = 'https://jmltundercode.github.io/'
 ROOT = Path(__file__).resolve().parent.parent
 LOGO = ROOT / 'public' / 'logo.png'
-OUTPUT = ROOT / 'qr.svg'
 
-WIDTH = 1600
-HEIGHT = 800
 RADIUS = 36
 GOLD = '#957B2D'
 WHITE = '#FFFFFF'
@@ -28,19 +26,53 @@ NAME = 'Junior Miguel Lara Torres'
 TITLE = 'Software Developer | Automations'
 
 LOGO_SIZE = 360
-LOGO_X = WIDTH // 4
-LOGO_Y = 300
+LOGO_CENTER_X = 400
+LOGO_CENTER_Y = 300
 NAME_Y = 560
 TITLE_Y = 612
 
 QR_SIZE = 520
-QR_CENTER_X = (WIDTH // 4) * 3
-QR_CENTER_Y = HEIGHT // 2
 CENTER_LOGO_SIZE = 64
 CENTER_LOGO_PAD = 12
 BRACKET_OFFSET = 20
 BRACKET_LENGTH = 72
 BRACKET_STROKE = 8
+
+
+@dataclass(frozen=True)
+class Layout:
+    """Geometría de una variante de la tarjeta."""
+
+    axis: str
+    width: int
+    height: int
+    qr_center_x: int
+    qr_center_y: int
+    divider: str
+    output: Path
+
+
+LAYOUT_X = Layout(
+    axis='x',
+    width=1600,
+    height=800,
+    qr_center_x=1200,
+    qr_center_y=400,
+    divider='vertical',
+    output=ROOT / 'qr-x.svg',
+)
+
+LAYOUT_Y = Layout(
+    axis='y',
+    width=800,
+    height=1600,
+    qr_center_x=400,
+    qr_center_y=1200,
+    divider='horizontal',
+    output=ROOT / 'qr-y.svg',
+)
+
+LAYOUTS = (LAYOUT_X, LAYOUT_Y)
 
 
 def load_logo(path: Path, size: int) -> str:
@@ -84,48 +116,63 @@ def build_brackets(x: int, y: int, size: int) -> str:
     )
 
 
-def build_svg() -> str:
-    logo_uri = load_logo(LOGO, LOGO_SIZE)
+def build_divider(layout: Layout, length: int) -> str:
+    """Dibuja el divisor dorado entre las dos mitades de la tarjeta."""
+    half = length // 2
+    if layout.divider == 'vertical':
+        x = layout.width // 2
+        y = layout.qr_center_y - half
+        return (
+            f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + length}" '
+            f'stroke="{GOLD}" stroke-width="4" stroke-linecap="round" />'
+        )
+    x = LOGO_CENTER_X - half
+    y = layout.height // 2
+    return (
+        f'<line x1="{x}" y1="{y}" x2="{x + length}" y2="{y}" '
+        f'stroke="{GOLD}" stroke-width="4" stroke-linecap="round" />'
+    )
 
+
+def build_svg(layout: Layout, logo_uri: str) -> str:
     qr = segno.make(CONTENT, error='h')
     modules = qr.symbol_size(scale=1, border=0)[0]
     module = QR_SIZE // modules
     qr_drawn = module * modules
-    qr_x = QR_CENTER_X - qr_drawn // 2
-    qr_y = QR_CENTER_Y - qr_drawn // 2
+    qr_x = layout.qr_center_x - qr_drawn // 2
+    qr_y = layout.qr_center_y - qr_drawn // 2
     qr_path = build_qr_path(qr, qr_x, qr_y, module)
 
-    logo_x = LOGO_X - LOGO_SIZE // 2
-    logo_y = LOGO_Y - LOGO_SIZE // 2
+    logo_x = LOGO_CENTER_X - LOGO_SIZE // 2
+    logo_y = LOGO_CENTER_Y - LOGO_SIZE // 2
     center_logo_half = CENTER_LOGO_SIZE // 2
     center_pad_half = center_logo_half + CENTER_LOGO_PAD
-    center_logo_x = QR_CENTER_X - center_logo_half
-    center_logo_y = QR_CENTER_Y - center_logo_half
-    center_pad_x = QR_CENTER_X - center_pad_half
-    center_pad_y = QR_CENTER_Y - center_pad_half
+    center_logo_x = layout.qr_center_x - center_logo_half
+    center_logo_y = layout.qr_center_y - center_logo_half
+    center_pad_x = layout.qr_center_x - center_pad_half
+    center_pad_y = layout.qr_center_y - center_pad_half
 
     bracket_x = qr_x - BRACKET_OFFSET
     bracket_y = qr_y - BRACKET_OFFSET
     bracket_size = qr_drawn + BRACKET_OFFSET * 2
 
-    divider_height = round(qr_drawn * 0.8)
-    divider_y = QR_CENTER_Y - divider_height // 2
+    divider_length = round(qr_drawn * 0.8)
 
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="qr-title qr-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="{layout.width}" height="{layout.height}" viewBox="0 0 {layout.width} {layout.height}" role="img" aria-labelledby="qr-title qr-desc">
     <title id="qr-title">Tarjeta de presentación de {escape(NAME)}</title>
     <desc id="qr-desc">Logo, nombre, título profesional y código QR de {escape(CONTENT)}</desc>
     <defs>
         <clipPath id="card-clip">
-            <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" rx="{RADIUS}" ry="{RADIUS}" />
+            <rect x="0" y="0" width="{layout.width}" height="{layout.height}" rx="{RADIUS}" ry="{RADIUS}" />
         </clipPath>
     </defs>
     <g clip-path="url(#card-clip)">
-        <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="{WHITE}" />
-        <line x1="{WIDTH // 2}" y1="{divider_y}" x2="{WIDTH // 2}" y2="{divider_y + divider_height}" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" />
+        <rect x="0" y="0" width="{layout.width}" height="{layout.height}" fill="{WHITE}" />
+        {build_divider(layout, divider_length)}
         <image href="{logo_uri}" x="{logo_x}" y="{logo_y}" width="{LOGO_SIZE}" height="{LOGO_SIZE}" />
-        <text x="{LOGO_X}" y="{NAME_Y}" text-anchor="middle" font-family="{FONT}" font-size="50" font-weight="700" fill="{BLACK}">{escape(NAME)}</text>
-        <text x="{LOGO_X}" y="{TITLE_Y}" text-anchor="middle" font-family="{FONT}" font-size="40" font-weight="500" fill="{GOLD}">{escape(TITLE)}</text>
+        <text x="{LOGO_CENTER_X}" y="{NAME_Y}" text-anchor="middle" font-family="{FONT}" font-size="50" font-weight="700" fill="{BLACK}">{escape(NAME)}</text>
+        <text x="{LOGO_CENTER_X}" y="{TITLE_Y}" text-anchor="middle" font-family="{FONT}" font-size="40" font-weight="500" fill="{GOLD}">{escape(TITLE)}</text>
         <rect x="{qr_x}" y="{qr_y}" width="{qr_drawn}" height="{qr_drawn}" fill="{WHITE}" />
         <path d="{qr_path}" fill="{BLACK}" />
         <rect x="{center_pad_x}" y="{center_pad_y}" width="{center_pad_half * 2}" height="{center_pad_half * 2}" rx="14" ry="14" fill="{WHITE}" />
@@ -139,8 +186,10 @@ def build_svg() -> str:
 
 
 def main() -> None:
-    OUTPUT.write_text(build_svg(), encoding='utf-8')
-    print(f'QR generado en {OUTPUT}')
+    logo_uri = load_logo(LOGO, LOGO_SIZE)
+    for layout in LAYOUTS:
+        layout.output.write_text(build_svg(layout, logo_uri), encoding='utf-8')
+        print(f'QR {layout.axis} generado en {layout.output}')
 
 
 if __name__ == '__main__':

@@ -1,8 +1,29 @@
-# jmltundercode.github.io
+<div align="center">
 
-Carta de presentación pública en `https://jmltundercode.github.io/`, separada del portafolio que vive en `https://jmltundercode.github.io/portfolio/`.
+# Junior M. Lara T.
+
+**Software Developer | Automations**
+
+Carta de presentación pública en [jmltundercode.github.io](https://jmltundercode.github.io/), separada del [portafolio](https://jmltundercode.github.io/portfolio/).
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white&style=for-the-badge)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white&style=for-the-badge)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=for-the-badge)
+
+[Sitio](https://jmltundercode.github.io/) · [Portafolio](https://jmltundercode.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/jmltundercode) · [GitHub](https://github.com/JMLTUnderCode)
+
+</div>
 
 Una sola tarjeta mobile-first (foto, nombre, título profesional, enlaces de contacto, selector de idioma EN/ES y descarga de CV según el idioma activo). Sin secciones adicionales, sin navbar, sin modales.
+
+## QR
+
+El QR del dominio base se genera en dos orientaciones. El README muestra la vertical:
+
+<img src="qr-y.svg" alt="QR jmltundercode.github.io" width="420">
+
+La variante horizontal existe como [`qr-x.svg`](https://github.com/JMLTUnderCode/JMLTUnderCode.github.io/blob/main/qr-x.svg).
 
 ## Stack
 
@@ -11,7 +32,7 @@ Una sola tarjeta mobile-first (foto, nombre, título profesional, enlaces de con
 - Biome (lint/formato)
 - Vitest + Playwright (E2E)
 - pnpm `12.23.0`, Node `>=22.22.2`
-- Python 3.12 + `segno` para generar el QR del dominio base
+- Python 3.12 + `segno` y `Pillow` para generar las variantes del QR
 
 ## Desarrollo
 
@@ -32,10 +53,4 @@ Ejecuta 6 fases (instalación con lockfile, Biome, typecheck, cobertura, build y
 
 - PRs: `.github/workflows/validate.yml`.
 - `main`: despliegue con `peaceiris/actions-gh-pages@v4` a `gh-pages`.
-- QR: workflow independiente en `main` (disparo acotado a `scripts/generate-qr.py` y `requirements.txt`).
-
-## QR
-
-El QR del dominio base se genera como `qr.svg` en la raíz del repositorio.
-
-<img src="qr.svg" alt="QR jmltundercode.github.io" width="200">
+- QR: workflow independiente en `main` (disparo acotado a `scripts/generate-qr.py`, `requirements.txt` y `public/logo.png`).

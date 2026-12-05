@@ -29,17 +29,17 @@ jobs:
             - name: Instalar dependencias
               run: pip install -r requirements.txt
 
-            - name: Generar qr.svg
+            - name: Generar variantes del QR
               run: python scripts/generate-qr.py
 
-            - name: Commit qr.svg
+            - name: Commit variantes del QR
               run: |
                 git config user.name "github-actions[bot]"
                 git config user.email "github-actions[bot]@users.noreply.github.com"
-                git add qr.svg
+                git add qr-x.svg qr-y.svg
                 if git diff --cached --quiet; then
-                  echo "Sin cambios en qr.svg"
+                  echo "Sin cambios en las variantes del QR"
                   exit 0
                 fi
-                git commit -m "chore: regenerar qr.svg"
+                git commit -m "chore: regenerar variantes del QR"
                 git push

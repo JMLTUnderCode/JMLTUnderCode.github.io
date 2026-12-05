@@ -39,7 +39,7 @@ Describe el contexto del repositorio. Es agnóstico al agente.
 - TypeScript estricto: `strict`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `erasableSyntaxOnly`.
 - `base: '/'` en Vite (sitio en raíz, no en subruta).
 - Clave de `localStorage` propia: `landing:lang` (no colisiona con `portfolio:lang`).
-- QR: SVG con `<img src="qr.svg" ...>` en README; no `![](qr.svg)` ni SVG inline.
+- QR: dos variantes SVG generadas por `scripts/generate-qr.py`; `qr-y.svg` (vertical) es la que se renderiza en README con `<img src="qr-y.svg" ...>`, `qr-x.svg` (horizontal) solo se enlaza. No usar `![](...)` ni SVG inline.
 
 ## Restricciones y notas operativas
 
