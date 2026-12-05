@@ -8,6 +8,7 @@ on:
         paths:
             - 'scripts/generate-qr.py'
             - 'requirements.txt'
+            - 'public/logo.png'
 
 permissions:
     contents: write
@@ -25,7 +26,7 @@ jobs:
               with:
                   python-version: '3.12'
 
-            - name: Instalar segno
+            - name: Instalar dependencias
               run: pip install -r requirements.txt
 
             - name: Generar qr.svg
