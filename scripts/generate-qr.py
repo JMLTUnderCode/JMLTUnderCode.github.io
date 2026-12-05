@@ -27,7 +27,7 @@ FONT = "Poppins, 'Segoe UI', Arial, sans-serif"
 NAME = 'Junior Miguel Lara Torres'
 TITLE = 'Software Developer | Automations'
 
-LOGO_SIZE = 240
+LOGO_SIZE = 360
 LOGO_X = WIDTH // 4
 LOGO_Y = 300
 NAME_Y = 560
@@ -108,6 +108,9 @@ def build_svg() -> str:
     bracket_y = qr_y - BRACKET_OFFSET
     bracket_size = qr_drawn + BRACKET_OFFSET * 2
 
+    divider_height = round(qr_drawn * 0.8)
+    divider_y = QR_CENTER_Y - divider_height // 2
+
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="qr-title qr-desc">
     <title id="qr-title">Tarjeta de presentación de {escape(NAME)}</title>
@@ -119,9 +122,10 @@ def build_svg() -> str:
     </defs>
     <g clip-path="url(#card-clip)">
         <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="{WHITE}" />
+        <line x1="{WIDTH // 2}" y1="{divider_y}" x2="{WIDTH // 2}" y2="{divider_y + divider_height}" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" />
         <image href="{logo_uri}" x="{logo_x}" y="{logo_y}" width="{LOGO_SIZE}" height="{LOGO_SIZE}" />
         <text x="{LOGO_X}" y="{NAME_Y}" text-anchor="middle" font-family="{FONT}" font-size="50" font-weight="700" fill="{BLACK}">{escape(NAME)}</text>
-        <text x="{LOGO_X}" y="{TITLE_Y}" text-anchor="middle" font-family="{FONT}" font-size="32" font-weight="500" fill="{GOLD}">{escape(TITLE)}</text>
+        <text x="{LOGO_X}" y="{TITLE_Y}" text-anchor="middle" font-family="{FONT}" font-size="40" font-weight="500" fill="{GOLD}">{escape(TITLE)}</text>
         <rect x="{qr_x}" y="{qr_y}" width="{qr_drawn}" height="{qr_drawn}" fill="{WHITE}" />
         <path d="{qr_path}" fill="{BLACK}" />
         <rect x="{center_pad_x}" y="{center_pad_y}" width="{center_pad_half * 2}" height="{center_pad_half * 2}" rx="14" ry="14" fill="{WHITE}" />
