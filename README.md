@@ -15,7 +15,7 @@ Carta de presentación pública en [jmltundercode.github.io](https://jmltunderco
 
 </div>
 
-Una sola tarjeta mobile-first (foto, nombre, título profesional, enlaces de contacto, selector de idioma EN/ES y descarga de CV según el idioma activo). Sin secciones adicionales, sin navbar, sin modales.
+Mi carta de presentación profesional en un solo enlace: mi foto, mi perfil y mi currículum listo para descargar en español o inglés. Un toque abre WhatsApp, Telegram, el correo o mi portafolio, y «Guardar contacto» deja mis datos en la agenda de quien me visita. Pensada mobile-first, con tema claro y oscuro, para que escanear el QR sea el paso más corto entre conocerme y escribirme.
 
 ## QR
 
