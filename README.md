@@ -4,7 +4,7 @@
 
 **Software Developer | Automations**
 
-Carta de presentación pública en [jmltundercode.github.io](https://jmltundercode.github.io/), separada del [portafolio](https://jmltundercode.github.io/portfolio/).
+Carta de presentación pública en [jmltundercode.github.io](https://jmltundercode.github.io/).
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white&style=for-the-badge)
@@ -25,32 +25,16 @@ El QR del dominio base se genera en dos orientaciones. El README muestra la vert
 
 La variante horizontal existe como [`qr-x.svg`](https://github.com/JMLTUnderCode/JMLTUnderCode.github.io/blob/main/qr-x.svg).
 
-## Stack
+## Archivos relevantes
 
-- React 19 + TypeScript + Vite 7
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- Biome (lint/formato)
-- Vitest + Playwright (E2E)
-- pnpm `12.23.0`, Node `>=22.22.2`
-- Python 3.12 + `segno` y `Pillow` para generar las variantes del QR
+| Archivo                                        | Descripción                                                                                                 |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                       | Comportamiento portable del agente: idioma, reglas de trabajo y prioridad de instrucciones.                 |
+| [`CONTEXTO.md`](CONTEXTO.md)                   | Hechos del repositorio: propósito, stack, estructura, comandos y convenciones.                              |
+| [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md)     | Guía para desarrolladores: puesta en marcha, arquitectura, scripts, validación, CI/CD y despliegue.         |
+| [`LICENSE`](LICENSE)                           | Licencia MIT del proyecto.                                                                                  |
 
-## Desarrollo
+## Créditos
 
-```bash
-pnpm install
-pnpm run dev
-```
-
-## Validación
-
-```bash
-pnpm run validate
-```
-
-Ejecuta 6 fases (instalación con lockfile, Biome, typecheck, cobertura, build y E2E) mediante `scripts/validate.mjs`.
-
-## Despliegue
-
-- PRs: `.github/workflows/validate.yml`.
-- `main`: despliegue con `peaceiris/actions-gh-pages@v4` a `gh-pages`.
-- QR: workflow independiente en `main` (disparo acotado a `scripts/generate-qr.py`, `requirements.txt` y `public/logo.png`).
+- Estructura de la tarjeta inspirada en [A6575.github.io](https://github.com/A6575/A6575.github.io).
+- Código y contenido propios de Junior Miguel Lara Torres [@JMLTUnderCode](https://github.com/JMLTUnderCode).
